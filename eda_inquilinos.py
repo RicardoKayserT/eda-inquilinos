@@ -260,3 +260,22 @@ plt.title('Correlación entre edad, presupuesto y horas de sueño')
 plt.xlabel('Variable')
 plt.ylabel('Variable')
 guardar('p20_correlacion.png')
+
+
+# ---------------------------------------------------------------------
+# F · Pregunta propia (Práctica 3)
+# ---------------------------------------------------------------------
+titulo('P21 · Presupuesto por grupo de edad')
+# En la P20 la correlación edad-presupuesto fue la más alta (0.16) pero débil.
+# Aquí reviso si ese aumento se ve al comparar la mediana del presupuesto por grupo de edad (de la P15).
+p21 = df.groupby('grupo_edad', observed=True)['presupuesto_renta'].agg(['median', 'mean', 'count']).round(0)
+print(p21)
+print('Diferencia de mediana entre 51-70 y 18-25:', p21.loc['51-70', 'median'] - p21.loc['18-25', 'median'])
+
+ax = p21['median'].plot(kind='bar', color='#257de0', figsize=(7, 4.5))
+ax.bar_label(ax.containers[0], labels=[f'${v:,.0f}' for v in p21['median']])
+plt.title('Presupuesto de renta mediano por grupo de edad')
+plt.xlabel('Grupo de edad (años)')
+plt.ylabel('Presupuesto de renta mediano ($)')
+plt.xticks(rotation=0)
+guardar('p21_presupuesto_grupo_edad.png')
