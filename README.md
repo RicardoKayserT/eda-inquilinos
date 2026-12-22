@@ -45,3 +45,20 @@ python eda_inquilinos.py
 ## Uso de IA generativa
 
 Se usó Claude como apoyo para convertir el cuaderno en script y organizar el repositorio; los resultados se verificaron contra el cuaderno original.
+
+## Pregunta 21
+
+**¿El presupuesto de renta cambia según el grupo de edad?**
+
+En la pregunta 20 la correlación entre edad y presupuesto fue la más alta (0.16), pero débil. Para verlo de forma más clara comparé la mediana del presupuesto por grupo de edad:
+
+| Grupo de edad | Mediana | Media | Inquilinos |
+|---|---|---|---|
+| 18-25 | 8,700 | 8,629 | 2,259 |
+| 26-35 | 9,300 | 9,251 | 4,685 |
+| 36-50 | 9,500 | 9,538 | 4,246 |
+| 51-70 | 9,400 | 9,549 | 810 |
+
+**Respuesta:** sí, aunque poco. Los más jóvenes (18-25) tienen la mediana más baja (**8,700**) y a partir de los 26 años sube a **9,300-9,500**; después de los 50 ya no sigue subiendo. La diferencia entre el grupo más joven y el mayor es de solo **700 pesos**, lo que confirma que la relación es débil: la edad influye menos en el presupuesto que el nivel educativo (pregunta 17).
+
+![Presupuesto mediano por grupo de edad](figuras/p21_presupuesto_grupo_edad.png)
